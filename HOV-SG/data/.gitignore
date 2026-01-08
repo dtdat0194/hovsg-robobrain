@@ -1,0 +1,6 @@
+# Ignore all contents in this directory
+# but keep the directory structure
+*
+!.gitignore
+!.gitkeep
+

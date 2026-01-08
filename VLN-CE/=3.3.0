@@ -1,0 +1,59 @@
+Requirement already satisfied: attrs in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (24.2.0)
+Collecting dtw==1.4.0
+  Using cached dtw-1.4.0.tar.gz (4.7 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting fastdtw==0.3.4
+  Using cached fastdtw-0.3.4.tar.gz (133 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: gdown in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (5.2.0)
+Requirement already satisfied: gym in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (0.26.2)
+Collecting jsonlines
+  Using cached jsonlines-4.0.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting lmdb
+  Using cached lmdb-1.7.5-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.2 kB)
+Collecting msgpack_numpy
+  Using cached msgpack_numpy-0.4.8-py2.py3-none-any.whl.metadata (5.0 kB)
+Collecting networkx
+  Using cached networkx-3.1-py3-none-any.whl.metadata (5.3 kB)
+Requirement already satisfied: numpy in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (1.24.4)
+Requirement already satisfied: tqdm in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (4.67.1)
+Requirement already satisfied: yacs in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (0.1.8)
+Requirement already satisfied: opencv-python in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (4.12.0.88)
+Requirement already satisfied: scipy in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from dtw==1.4.0) (1.10.1)
+Requirement already satisfied: beautifulsoup4 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gdown) (4.14.3)
+Requirement already satisfied: filelock in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gdown) (3.16.1)
+Requirement already satisfied: requests[socks] in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gdown) (2.32.3)
+Requirement already satisfied: cloudpickle>=1.2.0 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gym) (3.1.2)
+Requirement already satisfied: gym-notices>=0.0.4 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gym) (0.1.0)
+Requirement already satisfied: importlib-metadata>=4.8.0 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from gym) (8.5.0)
+Collecting msgpack>=0.5.2 (from msgpack_numpy)
+  Downloading msgpack-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: PyYAML in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from yacs) (6.0.3)
+Requirement already satisfied: zipp>=3.20 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from importlib-metadata>=4.8.0->gym) (3.21.0)
+Requirement already satisfied: soupsieve>=1.6.1 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from beautifulsoup4->gdown) (2.7)
+Requirement already satisfied: typing-extensions>=4.0.0 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from beautifulsoup4->gdown) (4.12.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from requests[socks]->gdown) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from requests[socks]->gdown) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from requests[socks]->gdown) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from requests[socks]->gdown) (2024.8.30)
+Requirement already satisfied: PySocks!=1.5.7,>=1.5.6 in /fs/nexus-scratch/dtdat/conda_envs/vlnce/lib/python3.8/site-packages (from requests[socks]->gdown) (1.7.1)
+Downloading jsonlines-4.0.0-py3-none-any.whl (8.7 kB)
+Downloading lmdb-1.7.5-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (292 kB)
+Downloading msgpack_numpy-0.4.8-py2.py3-none-any.whl (6.9 kB)
+Downloading networkx-3.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 29.0 MB/s eta 0:00:00
+Downloading msgpack-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (413 kB)
+Building wheels for collected packages: dtw, fastdtw
+  Building wheel for dtw (setup.py): started
+  Building wheel for dtw (setup.py): finished with status 'done'
+  Created wheel for dtw: filename=dtw-1.4.0-py3-none-any.whl size=5300 sha256=04025fe7469c1f2155777b6e6a7a7923a02c3cf6ded84b877c27f210f6be040f
+  Stored in directory: /nfshomes/dtdat/.cache/pip/wheels/5b/cc/44/62f60769f89e834ab2124c69de4005c771e0ff06af908bbbf3
+  Building wheel for fastdtw (setup.py): started
+  Building wheel for fastdtw (setup.py): finished with status 'done'
+  Created wheel for fastdtw: filename=fastdtw-0.3.4-cp38-cp38-linux_x86_64.whl size=542634 sha256=d03aa20691055b10217f554310332cdaa579bbf8533dd1632b60f92c5b3ac8c3
+  Stored in directory: /nfshomes/dtdat/.cache/pip/wheels/e9/ac/30/c962f9d759dd68cb5482727c44441fdfb48040fdbe983857e8
+Successfully built dtw fastdtw
+Installing collected packages: lmdb, networkx, msgpack, jsonlines, fastdtw, msgpack_numpy, dtw
+Successfully installed dtw-1.4.0 fastdtw-0.3.4 jsonlines-4.0.0 lmdb-1.7.5 msgpack-1.1.1 msgpack_numpy-0.4.8 networkx-3.1

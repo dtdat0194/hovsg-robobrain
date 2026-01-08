@@ -1,0 +1,101 @@
+Implement instruction generation (NIG) now. We are NOT doing exploration/interactive navigation; we will compute a route and generate an instruction for that route.
+
+Goal (end-to-end):
+For each episode:
+(start_pos, goal_pos) -> route_node_ids/route_positions (shortest path on nav graph)
+-> route_features [T, 1024] (sample from full_pcd + full_feats)
+-> prompt_tokens [Nq, De]
+-> inject prompt_tokens into decoder (RoboBrain/Qwen2.5-VL) and generate a natural-language navigation instruction.
+
+Work in 3 milestones. Each milestone must have a runnable demo script + printed shapes.
+
+========================
+Milestone 1: Route + episode fields
+========================
+1) Patch episode creation in:
+   `/fs/nexus-scratch/dtdat/vla/run.py`
+   function `create_episodes_from_scene_graphs()` (previously around lines ~371–458).
+2) Load nav graph from `global_nav_graph_graph.json` as NetworkX.
+3) For each episode:
+   - compute closest start_node_id and goal_node_id from start_pos and goal_pos
+   - compute shortest path: nx.shortest_path(nav_graph, start_node, goal_node, weight='dist')
+     - if edge weight 'dist' missing, compute Euclidean edge distances once and store
+   - store fields:
+     - reference_path_node_ids
+     - reference_path_positions
+     - geodesic_distance (path length, not Euclidean)
+     - start_node_id / goal_node_id
+   - keep backward-compatible fields:
+     - reference_path = [start_pos, goal_pos]
+4) Add a debug script `debug_route.py` that:
+   - loads one scene’s nav graph
+   - picks N random start/goal node pairs
+   - prints route length, geodesic_distance, first/last positions
+
+========================
+Milestone 2: Route feature extraction
+========================
+Implement:
+`extract_route_features(scene_dir, route_positions, radius=0.5, max_points=2048) -> route_features`
+
+Inputs:
+- `full_pcd.ply` (point cloud)
+- `full_feats.pt` (Nx1024 features aligned to point cloud)
+Use KDTree radius search for each route position to select nearby points and pool features.
+
+Requirements:
+- Verify alignment: number of points in PLY == first dim in full_feats.pt
+- Return `route_features` shape [T, 1024]
+- Cache heavy files per scene (don’t reload full_feats.pt per episode)
+- Add a demo script `debug_route_features.py`:
+  - loads one episode route_positions
+  - prints route_features shape and a small stat (mean/std)
+
+Fallback:
+- If a waypoint finds zero neighbors, use nearest neighbor feature instead of zeros.
+
+========================
+Milestone 3: Prompt tokens + instruction generation (RoboBrain)
+========================
+3A) Implement prompt token baseline:
+`route_to_prompt_tokens(route_features, Nq, model_hidden_size=De) -> prompt_tokens [1, Nq, De]`
+- Downsample/pool route_features [T,1024] to [Nq,1024]
+- Linear project 1024->De (De must be read from `model.config.hidden_size`)
+
+3B) Implement safe prompt-token injection for Qwen2.5-VL:
+CRITICAL: Do not break the vision-merge mechanism.
+- Locate where Qwen2.5-VL merges vision embeddings into the sequence.
+- Decide injection point:
+  - If using text-only generation (no images), simplest: prepend prompt_tokens before text embeddings.
+  - If the model enforces vision slots even when no images, inject after any internal special tokens.
+- Implement `generate_with_prompt_tokens(messages, prompt_tokens)` that:
+  - obtains base model inputs via processor
+  - constructs the final embedding sequence correctly
+  - splices prompt_tokens into embeddings
+  - updates attention_mask (+ position_ids if required)
+  - calls model.generate and returns decoded string
+
+3C) Provide 2 runnable demos:
+- `debug_generate_no_prompt.py`: generate with normal pipeline (baseline)
+- `debug_generate_with_prompt.py`: same input but with dummy prompt_tokens (randn)
+  - Confirm generation runs and output changes
+- Then `debug_generate_with_route_prompt.py`: use real route_features->prompt_tokens and generate
+
+========================
+Deliverables (must include)
+========================
+- Code changes with file paths and clear function boundaries.
+- PASS/FAIL confirmation on:
+  (i) route computation works on multiple episodes
+  (ii) route_features extraction returns [T,1024] reliably
+  (iii) prompt_tokens shape [1,Nq,De] matches model hidden size
+  (iv) generation works with and without prompt tokens
+- Printouts:
+  - route length stats
+  - shapes at each stage
+  - one example generated instruction string
+
+Notes:
+- We’re focusing on instruction generation only; route planning is shortest-path on nav graph.
+- Do NOT serialize the scene graph into text prompts; use latent prompt tokens.
+- Do NOT hardcode De=4096; read from model.config.hidden_size.

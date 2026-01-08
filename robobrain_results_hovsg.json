@@ -1,0 +1,58 @@
+{
+  "episodes": [
+    {
+      "episode_id": "00829-QaLdnwvtxbs_1",
+      "scene_id": "hm3d/00829-QaLdnwvtxbs",
+      "start_position": [
+        5.537321262087054,
+        -0.025132539693208104,
+        3.555048268071997
+      ],
+      "start_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "goals": [
+        {
+          "position": [
+            -2.165178737912946,
+            -0.025132539693208104,
+            -0.059951731928002516
+          ],
+          "radius": 3.0
+        }
+      ],
+      "info": {
+        "geodesic_distance": 8.508626872180962
+      },
+      "reference_path": [
+        [
+          5.537321262087054,
+          -0.025132539693208104,
+          3.555048268071997
+        ],
+        [
+          -2.165178737912946,
+          -0.025132539693208104,
+          -0.059951731928002516
+        ]
+      ],
+      "instruction": {
+        "instruction_text": "Begin by moving forward toward the central area of the room, avoiding obstacles like the dining table on the left. Then proceed diagonally across the room, staying near the wall to the right to reach the designated destination smoothly.",
+        "instruction_tokens": []
+      },
+      "_generation_metadata": {
+        "thinking": "From the visual input, I observe a layout typical of an indoor environment. The current position is within a room with various objects like tables, chairs, and decorative items. The end goal requires reaching another part of this room or transitioning to an adjacent space. This suggests an initial movement inside the room followed by potential exit or transition to another area.\n\nMy task is to generate a series of clear, detailed steps for navigating to the destination while adhering to the spatial layout observed. Given the task's requirement, a direct path would involve identifying visible landmarks and utilizing their relative positions as markers for navigation. The visual scene depicts several distinct areas, which might require different pathways depending on the starting point and the target location.\n\nThe task necessitates moving from the initial position to the specified goal. This would involve orienting towards prominent features such as walls, corners, or centrally located objects. To ensure a successful pathway, I'll take note of obstacles and avoid them directly. The navigation should be coherent and efficient, considering any spatial constraints identified visually.\n\nFinally, to verify the plan, I'll simulate the movement mentally, ensuring no collision with obstacles or deviation from the intended route. Each step must maintain logical progression and visibility of the environment.\n\nThus, based on my visual analysis and task-specific requirements, the following navigation instruction emerges:\n\n\"Begin by moving forward toward the central area of the room, avoiding obstacles like the dining table on the left. Then proceed diagonally across the room, staying near the wall to the right to reach the designated destination smoothly.\"",
+        "raw_answer": "```json\n{\n  \"instruction_text\": \"Begin by moving forward toward the central area of the room, avoiding obstacles like the dining table on the left. Then proceed diagonally across the room, staying near the wall to the right to reach the designated destination smoothly.\"\n}\n```",
+        "images_used": [
+          "/fs/nexus-scratch/dtdat/vla/HOV-SG/data/scene_graphs/hm3dsem/00829-QaLdnwvtxbs/graph/nav_graph/top_down_rgb.png"
+        ],
+        "num_images": 1,
+        "scene_graph_path": "/fs/nexus-scratch/dtdat/vla/HOV-SG/data/scene_graphs/hm3dsem/00829-QaLdnwvtxbs",
+        "ground_truth_instruction": ""
+      }
+    }
+  ]
+}
